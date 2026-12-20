@@ -18,7 +18,7 @@ final class HeadingRenderer implements BlockRendererInterface
         $text       = (string) ($node->props['text'] ?? '');
         $anchorId   = self::resolveAnchorId($node);
         $varClasses = $ctx->resolveVariantClasses($node, [
-            'tone'  => ['default' => 'text-text-base', 'muted' => 'text-text-muted', 'accent' => 'text-accent-text'],
+            'tone'  => ['default' => '', 'muted' => 'text-text-muted', 'accent' => 'text-accent-text'], // default: inherit from section (dark sections need inverse text)
             'align' => ['start' => 'text-start', 'center' => 'text-center', 'end' => 'text-end'],
         ]);
 

@@ -588,7 +588,7 @@ final class Registry
             ],
             variants: [
                 'size'  => ['sm' => 'text-sm', 'base' => 'text-base', 'lg' => 'text-lg', 'xl' => 'text-xl'],
-                'color' => ['base' => 'text-text-base', 'muted' => 'text-text-muted', 'faint' => 'text-text-faint'],
+                'color' => ['base' => '', 'muted' => 'text-text-muted', 'faint' => 'text-text-faint'], // base: inherit from section
                 'align' => ['start' => 'text-start', 'center' => 'text-center', 'end' => 'text-end'],
             ],
             renderer: new TextRenderer(),
