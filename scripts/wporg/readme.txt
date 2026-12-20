@@ -5,7 +5,7 @@ Tags: page builder, tailwind, blocks, editor, static css
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 0.1.6
+Stable tag: 0.1.7
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -70,7 +70,7 @@ English (source), Italian, German, Spanish, French, Brazilian Portuguese. The in
 
 = Does the plugin call external services? =
 
-The plugin is fully self-contained at runtime: no third-party CDN, no tracking, and the frontend never requests anything from us. The one network operation is opt-in: after activation, the plugin shows a Setup screen that explains and asks the administrator to confirm the one-time download of the official, version-pinned `tailwindcss` command-line compiler (v4.3.3). Until it is confirmed, the download never happens and the plugin keeps working with its bundled base stylesheet directly from its [official GitHub releases](https://github.com/tailwindlabs/tailwindcss/releases), verifies its published SHA-256 checksum, and caches it locally in `wp-content/blocky-engine/` (outside the web-served uploads folder). The binary is used only as a local build tool while the administrator saves or builds, never for site visitors, and the download happens once per server. This is the same compiler Tailwind Labs ships for everyone; pinning plus checksum verification means the pinned compiler cannot be silently switched to different code.
+No. The plugin is fully self-contained: no third-party CDN, no tracking, and the frontend never requests anything from us. The Tailwind CSS compiler is bundled as JavaScript inside the editor and runs in your own browser tab while you save — nothing is downloaded or executed on your server.
 
 == Screenshots ==
 
@@ -80,6 +80,10 @@ The plugin is fully self-contained at runtime: no third-party CDN, no tracking, 
 4. A published page rendered on the frontend, styled by the compiled static CSS.
 
 == Changelog ==
+
+= 0.1.7 =
+* Textual: fixed a corrupted plugin description in the main plugin file and removed a duplicate ABSPATH guard.
+* Textual: the FAQ no longer describes the removed optional compiler-binary download; the Tailwind compiler is bundled in the editor and runs client-side only.
 
 = 0.1.6 =
 * Textual: Description, FAQ and screenshots now refer to "the plugin"/"the builder" instead of GG-Ally, which is the author’s business name, not the plugin name. No functional changes.

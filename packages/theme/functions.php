@@ -283,3 +283,26 @@ add_action("wp_enqueue_scripts", function (): void {
 add_action("wp_enqueue_scripts", function (): void {
     wp_enqueue_style("blocky-canvas", get_stylesheet_directory_uri() . "/assets/canvas.css", array(), "1.0");
 });
+
+// ── Footer copyright (dynamic + filterable) ─────────────────────────────────
+
+\add_filter('render_block', __NAMESPACE__ . '\filter_footer_copyright', 10, 2);
+
+/**
+ * Replace the shipped footer copy with a dynamic, filterable default so the
+ * theme never hardcodes a vendor name. Owner customisations inside the part
+ * (any other text) are preserved.
+ */
+function filter_footer_copyright(string $block_content, array $block): string
+{
+    if (\strpos($block_content, 'site-footer__copy') === false) {
+        return $block_content;
+    }
+    $shipped   = "© 2025 Blocky. All rights reserved.";
+    $default   = \sprintf("© %s %s. All rights reserved.", \gmdate('Y'), (string) \get_bloginfo('name'));
+    $copyright = \apply_filters('blocky_footer_copyright', $default, $block);
+    if (\strpos($block_content, $shipped) === false) {
+        return $block_content;
+    }
+    return \str_replace($shipped, $copyright, $block_content);
+}

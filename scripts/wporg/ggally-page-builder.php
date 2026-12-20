@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       GG-Ally Page Builder
  * Plugin URI:        https://github.com/MhaWay/Blocky
- * Description:       The Tailwind-native page builder by GG-Ally. Design visually; output is static hashed CSS with no runtime.lated UI, and a deterministic static-CSS engine. No bloat, no arbitrary CSS classes, no runtime overhead.
- * Version:           0.1.6
+ * Description:       The Tailwind-native page builder by GG-Ally. Design visually; the output is a single static, content-hashed CSS file with no runtime overhead. Closed-set controls, deterministic compilation, no bloat.
+ * Version:           0.1.7
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            GG-Ally
@@ -13,8 +13,6 @@
  */
 
 defined( 'ABSPATH' ) || exit; // Protect against direct file access.
-
-defined('ABSPATH') || exit;
 
 // The engine registers its activation hooks against the MAIN plugin file
 // (engine/engine.php is only a bootstrap include, never the activated file).
